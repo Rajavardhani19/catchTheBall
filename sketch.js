@@ -18,7 +18,7 @@ function setup() {
     endAngle: 90,
     segments: 8,
   };
-  return { balls, basket, count: 0, lossCount: 3 };
+  return { balls, basket, count: 0, lossCount: 4 };
 }
 
 function update(world) {
@@ -31,13 +31,13 @@ function update(world) {
 }
 
 function gameOver() {
-  r.DrawText("GameOver", 200, 200, 22, r.BLACK);
+  r.DrawText("GameOver", 200, 200, 28, r.BLACK);
 }
 
 function draw(world) {
   const { balls, basket, count, lossCount } = world;
   r.BeginDrawing();
-  r.ClearBackground(r.WHITE);
+  r.ClearBackground(r.GOLD);
   // r.DrawRectangleGradientV(0, 0, 500, 500, r.GOLD, r.WHITE);
   b.draw(balls);
   r.DrawCircleSector(
