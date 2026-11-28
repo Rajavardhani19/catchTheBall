@@ -1,4 +1,5 @@
 const r = require("raylib");
+
 function create() {
   return { x: Math.random() * 300 + 50, y: 0, radius: 10 };
 }
@@ -14,10 +15,26 @@ function isBallFallenInBasket(balls, basket) {
   }
 }
 
-function update(balls) {
+function drawLossCount(lossCount) {
+  let x = 400;
+  for (let index = 0; index < lossCount; index++) {
+    r.DrawCircle(x, 100, 10, r.PINK);
+    x += 30;
+  }
+}
+
+function update(balls, world) {
   for (const ball of balls) {
     ball.y += 5;
     if (ball.y === 200) balls.push(create());
+  }
+  if (balls[0].y >= r.GetScreenHeight()) {
+    balls.shift();
+    world.lossCount -= 1;
+  }
+  if (isBallFallenInBasket(balls, world.basket)) {
+    world.count += 1;
+    balls.shift();
   }
 }
 
@@ -30,4 +47,5 @@ module.exports = {
   update,
   draw,
   isBallFallenInBasket,
+  drawLossCount,
 };
