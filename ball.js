@@ -1,7 +1,12 @@
 const r = require("raylib");
 
 function create() {
-  return { x: r.GetRandomValue(10, 470), y: 0, radius: 10, velocity: 4 };
+  return {
+    x: r.GetRandomValue(10, r.GetScreenWidth() - 30),
+    y: 0,
+    radius: 10,
+    velocity: 4,
+  };
 }
 
 function drawScoreBoard({ lossCount, score }) {

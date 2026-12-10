@@ -27,7 +27,7 @@ function update(basket) {
     basket.center.x -= basket.velocity;
   if (
     IsRightKeyPressed() &&
-    basket.center.x + basket.radius != r.GetScreenWidth()
+    basket.center.x + basket.radius < r.GetScreenWidth()
   )
     basket.center.x += basket.velocity;
 }
