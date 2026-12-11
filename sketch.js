@@ -2,6 +2,7 @@ const r = require("raylib");
 const ball = require("./ball.js");
 const holder = require("./basket.js");
 const ballPostition = require("./geometry.js");
+const gameUI = require("./gameUI.js");
 
 const running = () => {
   return !r.WindowShouldClose();
@@ -18,8 +19,6 @@ const setup = () => {
   return { balls, basket, game };
 };
 
-const checkGameOver = (lossCount) => lossCount === 0;
-
 const update = ({ balls, basket, game }) => {
   if (game.isGameOver) return;
 
@@ -28,28 +27,17 @@ const update = ({ balls, basket, game }) => {
 
   game.lossCount = ballPostition.isBallOnTheGround(balls, game.lossCount);
   game.score = ballPostition.isBallFallenInBasket(balls, basket, game.score);
-  game.isGameOver = checkGameOver(game.lossCount);
-};
-
-const drawGameOver = () => {
-  r.DrawText(
-    "GameOver",
-    r.GetScreenWidth() / 2,
-    r.GetScreenHeight() / 2,
-    28,
-    r.BLACK,
-  );
+  game.isGameOver = game.lossCount === 0;
 };
 
 const draw = ({ balls, basket, game }) => {
   r.BeginDrawing();
   r.ClearBackground(r.GOLD);
 
-  if (game.isGameOver) drawGameOver();
-
   ball.draw(balls);
   holder.draw(basket);
-  ball.drawScoreBoard(game);
+  gameUI.drawScoreBoard(game);
+  if (game.isGameOver) gameUI.drawGameOver();
 
   r.EndDrawing();
 };

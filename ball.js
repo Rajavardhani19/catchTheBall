@@ -9,25 +9,11 @@ function create() {
   };
 }
 
-function drawScoreBoard({ lossCount, score }) {
-  r.DrawText(`Score: ${score}`, r.GetScreenWidth() - 100, 50, 16, r.BLACK);
-
-  let x = r.GetScreenWidth() - 100;
-  for (let index = 0; index < lossCount; index++) {
-    r.DrawCircle(x, 100, 10, r.PINK);
-    x += 30;
-  }
-}
-
-function moveTheBalls(balls) {
+function update(balls) {
   for (const ball of balls) {
     ball.y += ball.velocity;
     if (ball.y === 200) balls.push(create());
   }
-}
-
-function update(balls) {
-  moveTheBalls(balls);
 }
 
 function draw(balls) {
@@ -38,5 +24,4 @@ module.exports = {
   create,
   update,
   draw,
-  drawScoreBoard,
 };
