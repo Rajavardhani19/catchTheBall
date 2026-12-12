@@ -10,13 +10,14 @@ const isBallCollideWithBasket = (ball, basket) => {
 };
 
 const isBallFallenInBasket = (balls, basket, score) => {
+  let cs = score;
   for (const ball of balls) {
     if (isBallCollideWithBasket(ball, basket)) {
-      score++;
+      cs++;
       balls.shift();
     }
   }
-  return score;
+  return cs;
 };
 
 const isBallOnTheGround = (balls, lossCount) => {

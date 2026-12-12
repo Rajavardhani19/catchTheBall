@@ -1,7 +1,7 @@
 const r = require("raylib");
 const ball = require("./ball.js");
 const holder = require("./basket.js");
-const ballPostition = require("./geometry.js");
+const ballPostition = require("./collision.js");
 const gameUI = require("./gameUI.js");
 
 const running = () => {
@@ -37,6 +37,7 @@ const draw = ({ balls, basket, game }) => {
   ball.draw(balls);
   holder.draw(basket);
   gameUI.drawScoreBoard(game);
+
   if (game.isGameOver) gameUI.drawGameOver();
 
   r.EndDrawing();
